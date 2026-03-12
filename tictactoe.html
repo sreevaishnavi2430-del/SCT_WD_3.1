@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic-Tac-Toe — SkillCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="tictactoe.css"/>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app">
+
+    <!-- ══════════ SCREEN 1: MODE SELECT ══════════ -->
+    <div class="screen active" id="screenMode">
+      <div class="mode-card">
+        <div class="logo">Skill<span>Craft</span></div>
+        <h1 class="mode-title">Tic<br/><span class="accent-word">Tac</span><br/>Toe</h1>
+        <p class="mode-sub">Classic game. Sharp design. Choose your battle.</p>
+
+        <div class="mode-options">
+          <button class="mode-btn" id="btnPvP">
+            <span class="mode-icon">👥</span>
+            <span class="mode-name">Player vs Player</span>
+            <span class="mode-desc">Two players on same device</span>
+          </button>
+          <button class="mode-btn" id="btnPvE">
+            <span class="mode-icon">🤖</span>
+            <span class="mode-name">Player vs CPU</span>
+            <span class="mode-desc">Challenge the AI (Minimax)</span>
+          </button>
+        </div>
+
+        <!-- Difficulty (shown only for PvE) -->
+        <div class="difficulty-row hidden" id="diffRow">
+          <p class="diff-label">CPU Difficulty</p>
+          <div class="diff-btns">
+            <button class="diff-btn active" data-diff="easy">Easy</button>
+            <button class="diff-btn" data-diff="medium">Medium</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+          </div>
+        </div>
+
+        <button class="btn-play hidden" id="btnPlay">Start Game →</button>
+      </div>
+    </div>
+
+    <!-- ══════════ SCREEN 2: GAME ══════════ -->
+    <div class="screen" id="screenGame">
+
+      <!-- Top bar -->
+      <div class="game-topbar">
+        <div class="logo-sm">Skill<span>Craft</span></div>
+        <button class="btn-menu" id="btnMenu">← Menu</button>
+      </div>
+
+      <!-- Score strip -->
+      <div class="score-strip">
+        <div class="score-box" id="scoreX">
+          <div class="score-mark x-mark">X</div>
+          <div class="score-name" id="nameX">Player X</div>
+          <div class="score-num"  id="numX">0</div>
+        </div>
+        <div class="score-box draw-box">
+          <div class="score-mark draw-mark">—</div>
+          <div class="score-name">Draws</div>
+          <div class="score-num" id="numD">0</div>
+        </div>
+        <div class="score-box" id="scoreO">
+          <div class="score-mark o-mark">O</div>
+          <div class="score-name" id="nameO">Player O</div>
+          <div class="score-num"  id="numO">0</div>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      <div class="status-bar" id="statusBar">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span id="statusText">X's turn</span>
+      </div>
+
+      <!-- Board -->
+      <div class="board" id="board">
+        <div class="cell" data-i="0"></div>
+        <div class="cell" data-i="1"></div>
+        <div class="cell" data-i="2"></div>
+        <div class="cell" data-i="3"></div>
+        <div class="cell" data-i="4"></div>
+        <div class="cell" data-i="5"></div>
+        <div class="cell" data-i="6"></div>
+        <div class="cell" data-i="7"></div>
+        <div class="cell" data-i="8"></div>
+        <!-- Win line SVG overlay -->
+        <svg class="win-line-svg hidden" id="winLineSvg" viewBox="0 0 3 3" preserveAspectRatio="none">
+          <line id="winLine" x1="0" y1="0" x2="0" y2="0" stroke="url(#wlGrad)" stroke-width="0.12" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="wlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#ff3cac"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- New game button -->
+      <button class="btn-new" id="btnNew">New Round</button>
+
+    </div>
+
+  </div><!-- /app -->
+
+  <script src="tictactoe.js"></script>
+</body>
+</html>
